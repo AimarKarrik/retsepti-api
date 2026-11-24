@@ -30,3 +30,16 @@ def get_recipe_by_id(recipe_id):
         if recipe.get('id') == recipe_id:
             return recipe
     return {"error": "Retsepti ei leitud"}, 404
+
+@app.route("/recipe/<string:category>")
+def get_recipes_by_category(category):
+    filtered_recipes = []
+
+    for recipe in recipes:
+        if recipe.get('category', '').lower() == category.lower():
+            filtered_recipes.append(recipe)
+
+    if not filtered_recipes:
+        return {"error": "Sellise kategooriaga retsepte ei leitud"}, 404
+    
+    return filtered_recipes
