@@ -43,3 +43,23 @@ def get_recipes_by_category(category):
         return {"error": "Sellise kategooriaga retsepte ei leitud"}, 404
     
     return filtered_recipes
+
+@app.route("/search/<string:search_name>")
+def search_recipes_by_name(search_name):
+    filtered_recipes = []
+    search_name_lower = search_name.lower()
+
+    for recipe in recipes:
+        recipe_name = recipe.get('name', '')
+
+        if search_name_lower in recipe_name.lower():
+            filtered_recipes.append(recipe)
+
+        if not filtered_recipes:
+            return {"error": "Sellise nimega retsepte ei leitud"}, 404
+        
+    return filtered_recipes
+
+
+
+
