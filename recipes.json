@@ -1,9 +1,10 @@
 [
   {
     "id": 1,
-    "name": "Spagetid Bologneses",
+    "name": "Spagetid Bolognese kastmega",
     "description": "Maitsev pasta roog.",
     "category": "Pasta",
+    "preparation_time": 30,
     "ingredients": [
       "500g spagette",
       "400g hakkliha",
@@ -24,31 +25,260 @@
       "Maitsesta soola ja pipraga.",
       "Serveeri spagetid koos bolognese kastmega ja puista peale riivitud parmesani juustu."
     ],
-    "necessary_tools": ["Pott", "Pann", "Lusikas", "Nuga"]
+    "necessary_tools": ["Pott", "Pann", "Lusikas", "Nuga", "Riiv"]
   },
   {
     "id": 2,
     "name": "Teriyaki kana",
-    "description": "Sulav kana teriyaki maitsusega.",
+    "description": "Sulav kana teriyaki maitsega.",
     "category": "Jaapan",
+    "preparation_time": 25,
     "ingredients": [
       "500g kanafileed",
       "2 spl teriyakikastme",
       "1 sibul",
       "2 küüslauguküünt",
       "1 tl ingverit (riivitud)",
-      "1 tl soojendatud sake",
       "1 tl sake",
       "Sool ja pipar maitse järgi"
     ],
     "instructions": [
       "Lõika kanafilee väikesteks tükkideks.",
       "Kuumuta pannil veidi õli ja prae hakitud sibul ja küüslauk kuni need on pehmed.",
-      "Lisa teriyakikastme ja prae kanafilee kuni see on kuldpruun.",
+      "Lisa teriyaki-kaste ja prae kanafilee kuni see on kuldpruun.",
       "Lisa ingver ja soojendatud sake. Lase kastmel podiseda umbes 10 minutit.",
       "Maitsesta soola ja pipraga.",
-      "Serveeri teriyaki kana koos rüüdiga."
+      "Serveeri."
     ],
-    "necessary_tools": ["Pann", "Lusikas", "Nuga"]
+    "necessary_tools": ["Pann", "Lusikas", "Nuga", "Riiv", "Lõikelaud"]
+  },
+  {
+    "id": 3,
+    "name": "Kana riisiga",
+    "description": "Lihtne ja valgurikas kanaroog riisiga.",
+    "category": "Liha",
+    "preparation_time": 25,
+    "ingredients": [
+      "300 g kanafileed",
+      "150 g riisi",
+      "1 paprika",
+      "1 sibul",
+      "1 sl õli",
+      "Sool ja pipar"
+    ],
+    "instructions": [
+      "Keeda riis.",
+      "Tükelda kanafilee ja köögiviljad.",
+      "Prae kana täielikult küpseks.",
+      "Lisa köögiviljad ja prae 5 minutit.",
+      "Sega riis kanaga ja maitsesta.",
+    ],
+    "necessary_tools": ["Pott", "Pann", "Lõikelaud", "Nuga"]
+  },
+  {
+    "id": 4,
+    "name": "Koorepasta kanaga",
+    "description": "Kreemine pasta kanafileega.",
+    "category": "Pasta",
+    "preparation_time": 25,
+    "ingredients": [
+      "300 g kanafileed",
+      "200 g pastat",
+      "200 ml toidukoort",
+      "2 küüslauguküünt",
+      "50 g juustu",
+      "Sool ja pipar"
+    ],
+    "instructions": [
+      "Keeda pasta.",
+      "Tükelda kanafilee ja prae küpseks.",
+      "Lisa küüslauk ja toidukoor.",
+      "Lisa juust ja sega.",
+      "Sega kaste pastaga."
+    ],
+    "necessary_tools": ["Pott", "Pann", "Nuga", "Lõikelaud"]
+  },
+  {
+    "id": 5,
+    "name": "Makaronid hakklihaga",
+    "description": "Soodne ja klassikaline makaroniroog.",
+    "category": "Pasta",
+    "preparation_time": 25,
+    "ingredients": [
+      "300 g hakkliha",
+      "200 g makarone",
+      "1 sibul",
+      "1 sl õli",
+      "Sool ja pipar"
+    ],
+    "instructions": [
+      "Keeda makaronid.",
+      "Tükelda sibul.",
+      "Prae sibul ja hakkliha küpseks.",
+      "Maitsesta soola ja pipraga.",
+      "Sega makaronid hakklihaga."
+    ],
+    "necessary_tools": ["Pott", "Pann", "Lõikelaud", "Nuga"]
+  },
+  {
+    "id": 6,
+    "name": "Hakkliha-kartulivorm",
+    "description": "Toitev ahjuvorm kartuli ja hakklihaga.",
+    "category": "Liha",
+    "preparation_time": 50,
+    "ingredients": [
+      "300 g hakkliha",
+      "500 g kartuleid",
+      "1 sibul",
+      "200 ml toidukoort",
+      "100 g juustu",
+      "Sool ja pipar"
+    ],
+    "instructions": [
+      "Koori ja viiluta kartulid õhukeselt.",
+      "Prae hakkliha koos sibulaga küpseks.",
+      "Aseta kartulid ja hakkliha ahjuvormi.",
+      "Lisa toidukoor ja riivitud juust.",
+      "Küpseta 200 kraadi juures umbes 35 minutit, kuni kartulid on pehmed."
+    ],
+    "necessary_tools": ["Pott", "Pann", "Lõikelaud", "Nuga", "Ahi", "Ahjuvorm", "Riiv"]
+  },
+  {
+    "id": 7,
+    "name": "Ahjulõhe kartuliga",
+    "description": "Mahlane ahjulõhe keedukartuliga.",
+    "category": "Kala",
+    "preparation_time": 45,
+    "ingredients": [
+      "300 g lõhefileed",
+      "400 g kartuleid",
+      "1 sidrun",
+      "1 sl õli",
+      "Till",
+      "Sool ja pipar"
+    ],
+    "instructions": [
+      "Koori ja keeda kartulid.",
+      "Aseta lõhe ahjuvormi.",
+      "Lisa õli, sidrunimahl ja maitseained.",
+      "Küpseta 200 kraadi juures 15–20 minutit, kuni kala on küps.",
+      "Serveeri koos kartulitega."
+    ],
+    "necessary_tools": ["Pott", "Lõikelaud", "Nuga", "Ahi", "Ahjuvorm"]
+  },
+  {
+    "id": 8,
+    "name": "Tuunikalapasta",
+    "description": "Kiire ja soodne pasta tuunikalaga.",
+    "category": "Pasta",
+    "preparation_time": 20,
+    "ingredients": [
+      "200 g pastat",
+      "1 purk tuunikala",
+      "200 g purustatud tomateid",
+      "1 sibul",
+      "2 küüslauguküünt",
+      "1 sl õli",
+      "Sool ja pipar"
+    ],
+    "instructions": [
+      "Keeda pasta.",
+      "Prae sibul ja küüslauk.",
+      "Lisa purustatud tomatid.",
+      "Lisa nõrutatud tuunikala ja hauta 5 minutit.",
+      "Sega kaste pastaga."
+    ],
+    "necessary_tools": ["Pott", "Pann", "Lõikelaud", "Nuga"]
+  },
+  {
+    "id": 9,
+    "name": "Kalapulgad kartulipüreega",
+    "description": "Klassikalised kalapulgad kartulipüreega.",
+    "category": "Kala",
+    "preparation_time": 30,
+    "ingredients": [
+      "300 g kalapulki",
+      "500 g kartuleid",
+      "100 ml piima",
+      "20 g võid",
+      "Sool"
+    ],
+    "instructions": [
+      "Koori ja keeda kartulid.",
+      "Valmista kalapulgad pakendi juhiste järgi.",
+      "Lisa keedetud kartulitele piim ja või.",
+      "Tambi kartulid püreeks ja maitsesta.",
+      "Serveeri koos kalapulkadega."
+    ],
+    "necessary_tools": ["Pott", "Pann", "Pudrunui", "Nuga", "Mõõtekann"]
+  },
+  {
+    "id": 10,
+    "name": "Kalapulgatortilja",
+    "description": "Krõbedate kalapulkade ja värske salatiga tortilja.",
+    "category": "Kala",
+    "preparation_time": 20,
+    "ingredients": [
+      "250 g kalapulki",
+      "4 tortiljat",
+      "100 g jääsalatit",
+      "1 tomat",
+      "1 kurk",
+      "100 g maitsestamata jogurtit"
+    ],
+    "instructions": [
+      "Valmista kalapulgad pakendi juhiste järgi.",
+      "Tükelda köögiviljad.",
+      "Soojenda tortiljad.",
+      "Lisa tortiljadele köögiviljad, kalapulgad ja jogurt.",
+      "Keera tortiljad rulli."
+    ],
+    "necessary_tools": ["Pann", "Lõikelaud", "Nuga"]
+  },
+  {
+    "id": 11,
+    "name": "Omlett juustu ja singiga",
+    "description": "Lihtne ja valgurikas omlett.",
+    "category": "Muna",
+    "preparation_time": 15,
+    "ingredients": [
+      "4 muna",
+      "100 g sinki",
+      "50 g juustu",
+      "50 ml piima",
+      "1 sl õli",
+      "Sool ja pipar"
+    ],
+    "instructions": [
+      "Klopi munad piimaga lahti.",
+      "Tükelda sink ja riivi juust.",
+      "Prae sink pannil.",
+      "Lisa munasegu ja juust.",
+      "Küpseta madalal kuumusel, kuni muna on küps."
+    ],
+    "necessary_tools": ["Pann", "Lõikelaud", "Nuga", "Kahvel", "Kauss", "Mõõtekann"]
+  },
+  {
+    "id": 12,
+    "name": "Praetud riis munaga",
+    "description": "Kiire ja soodne riisiroog muna ja köögiviljadega.",
+    "category": "Riis",
+    "preparation_time": 25,
+    "ingredients": [
+      "150 g riisi",
+      "4 muna",
+      "200 g külmutatud köögivilju",
+      "2 sl sojakastet",
+      "1 sl õli"
+    ],
+    "instructions": [
+      "Keeda riis.",
+      "Prae köögiviljad pannil.",
+      "Lisa munad ja sega, kuni need on küpsed.",
+      "Lisa keedetud riis ja sojakaste.",
+      "Sega ning prae veel 3 minutit."
+    ],
+    "necessary_tools": ["Pott", "Pann", "Lusikas", "Kahvel"]
   }
 ]
+

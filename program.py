@@ -23,7 +23,6 @@ tools = list(set(tool for recipe in recipes for tool in recipe.get('necessary_to
 app = Flask(__name__)
 
 
-
 @app.route("/tools")
 def get_all_tools():
     return tools
@@ -84,7 +83,6 @@ def search_recipes_by_tool(search_tool):
             filtered_recipes.append(recipe)
 
     if not filtered_recipes:
-        return {"error": "Sellise tööriisiga retsepte ei leitud"}, 404
+        return {"error": "Sellise tööriistaga retsepte ei leitud"}, 404
 
     return filtered_recipes
-
