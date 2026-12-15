@@ -1,14 +1,15 @@
-from flask import Flask
+from flask import Flask, request
 import json
 
-def read_json_file(file_path):
-    with open(file_path, 'r', encoding='utf-8') as file:
+
+def read_json_file():
+    with open(recipe_file_path, 'r', encoding='utf-8') as file:
         data = json.load(file)
     return data
 
-def write_json_file(file_path, data):
+def write_json_file(data):
     try:
-        with open(file_path, 'w', encoding='utf-8') as file:
+        with open(recipe_file_path, 'w', encoding='utf-8') as file:
             json.dump(data, file, ensure_ascii=False, indent=4)
     except Exception as e:
         print(f"Error writing to file: {e}")
@@ -19,6 +20,7 @@ recipe_file_path = 'recipes.json'
 recipes = read_json_file(recipe_file_path)
 categories = list(set(recipe.get('category', '') for recipe in recipes))
 tools = list(set(tool for recipe in recipes for tool in recipe.get('necessary_tools', [])))
+
 
 app = Flask(__name__)
 
@@ -35,6 +37,28 @@ def get_all_categories():
 @app.route("/recipe")
 def get_all_recipes():
     return recipes
+
+@app.route("/recipe", methods=["POST"])
+def post_recipe():
+    data = json.loads(request.data)
+    recipes_without_id = [{k: v for k, v in d.items() if k != 'id'} for d in recipes]
+    if data in recipes_without_id:
+        return {"error": "Recipe Already Exists"}, 400
+    
+    data["id"] = recipes[-1]["id"] + 1 
+    recipes.append(data)
+    write_json_file(recipes)
+    return data, 201
+
+
+@app.route("/recipe/id/<int:recipe_id>", methods=["DELETE"])
+def delete_recipe(recipe_id):
+    for recipe in recipes:
+            if recipe.get('id') == recipe_id:
+                recipes.pop(recipes.index(recipe))
+                write_json_file(recipes)
+    return {"success": "Item was removed"}, 200
+    
 
 @app.route("/recipe/id/<int:recipe_id>")
 def get_recipe_by_id(recipe_id):
@@ -87,4 +111,3 @@ def search_recipes_by_tool(search_tool):
         return {"error": "Sellise tööriisiga retsepte ei leitud"}, 404
 
     return filtered_recipes
-
