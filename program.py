@@ -76,11 +76,11 @@ def search_recipes_by_name(search_name):
 @app.route("/recipe/tools/<string:search_tool>")
 def search_recipes_by_tool(search_tool):
     filtered_recipes = []
-    search_tool_lower = search_tool
+    search_tool_lower = search_tool.lower().strip()
 
     for recipe in recipes:
         recipe_tools = recipe.get('necessary_tools', [])
-        if any(search_tool_lower in tool for tool in recipe_tools):
+        if any(search_tool_lower in tool.lower().strip() for tool in recipe_tools):
             filtered_recipes.append(recipe)
 
     if not filtered_recipes:
