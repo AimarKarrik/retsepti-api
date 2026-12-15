@@ -17,21 +17,33 @@ def write_json_file(file_path, data):
 
 recipe_file_path = 'recipes.json'
 recipes = read_json_file(recipe_file_path)
+categories = list(set(recipe.get('category', '') for recipe in recipes))
+tools = list(set(tool for recipe in recipes for tool in recipe.get('necessary_tools', [])))
 
 app = Flask(__name__)
 
-@app.route("/")
+
+
+@app.route("/tools")
+def get_all_tools():
+    return tools
+
+@app.route("/categories")
+def get_all_categories():
+    return categories
+
+@app.route("/recipe")
 def get_all_recipes():
     return recipes
 
-@app.route("/recipe/<int:recipe_id>")
+@app.route("/recipe/id/<int:recipe_id>")
 def get_recipe_by_id(recipe_id):
     for recipe in recipes:
         if recipe.get('id') == recipe_id:
             return recipe
     return {"error": "Retsepti ei leitud"}, 404
 
-@app.route("/recipe/<string:category>")
+@app.route("/recipe/category/<string:category>")
 def get_recipes_by_category(category):
     filtered_recipes = []
 
@@ -44,7 +56,7 @@ def get_recipes_by_category(category):
     
     return filtered_recipes
 
-@app.route("/search/<string:search_name>")
+@app.route("/recipe/search/<string:search_name>")
 def search_recipes_by_name(search_name):
     filtered_recipes = []
     search_name_lower = search_name.lower()
@@ -61,5 +73,18 @@ def search_recipes_by_name(search_name):
     return filtered_recipes
 
 
+@app.route("/recipe/tools/<string:search_tool>")
+def search_recipes_by_tool(search_tool):
+    filtered_recipes = []
+    search_tool_lower = search_tool
 
+    for recipe in recipes:
+        recipe_tools = recipe.get('necessary_tools', [])
+        if any(search_tool_lower in tool for tool in recipe_tools):
+            filtered_recipes.append(recipe)
+
+    if not filtered_recipes:
+        return {"error": "Sellise tööriisiga retsepte ei leitud"}, 404
+
+    return filtered_recipes
 
