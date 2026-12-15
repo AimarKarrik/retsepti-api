@@ -1,6 +1,6 @@
 from flask import Flask, request
 import json
-
+import random
 
 def read_json_file():
     with open(recipe_file_path, 'r', encoding='utf-8') as file:
@@ -36,6 +36,22 @@ def get_all_categories():
 @app.route("/recipe")
 def get_all_recipes():
     return recipes
+
+@app.route("/recipe/random")
+def get_random_recipe():
+    if not recipes:
+        return {"error": "Retsepte ei ole"}, 404
+    return random.choice(recipes)
+
+@app.route("/recipe/sorted-by-time")
+def get_recipes_sorted_by_time():
+    sorted_recipes = recipes.copy()
+
+    for i in range(len(sorted_recipes)):
+        for j in range(len(sorted_recipes) - 1):
+            if sorted_recipes[j]["preparation_time"] > sorted_recipes[j + 1]["preparation_time"]:
+                sorted_recipes[j], sorted_recipes[j + 1] = sorted_recipes[j + 1], sorted_recipes[j]
+    return sorted_recipes
 
 @app.route("/recipe", methods=["POST"])
 def post_recipe():
@@ -90,9 +106,8 @@ def search_recipes_by_name(search_name):
         if search_name_lower in recipe_name.lower():
             filtered_recipes.append(recipe)
 
-        if not filtered_recipes:
-            return {"error": "Sellise nimega retsepte ei leitud"}, 404
-        
+    if not filtered_recipes:
+        return {"error": "Sellise nimega retsepte ei leitud"}, 404
     return filtered_recipes
 
 
