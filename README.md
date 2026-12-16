@@ -7,3 +7,4 @@ Projektiks on API, mis suudab filtreerida ja väljastada erinevaid retsepte, mis
 # Kuidas jooksutada
 
 <code>flask --app program run</code>
+python -m flask --app program run
