@@ -35,22 +35,27 @@ categories = list(set(recipe.get('category', '') for recipe in recipes))
 tools = list(set(tool for recipe in recipes for tool in recipe.get('necessary_tools', [])))
 app = Flask(__name__)
 
+# tagastab kõik retseptides kasutatavad tööriistad
 @app.route("/tools")
 def get_all_tools():
     return tools
 
+# tagastab kõik retseptide kategooriad
 @app.route("/categories")
 def get_all_categories():
     return categories
 
+# tagastab kõik retseptid
 @app.route("/recipe")
 def get_all_recipes():
     return recipes
 
+# tagastab ühe juhuslikult valitud retsepti
 @app.route("/recipe/random")
 def random_recipe():
     return random.choice(recipes)
 
+# otsib retsepte, mille koostisosade loendis esineb otsitav koostisosa
 @app.route("/recipe/ingredient/<string:search_ingredient>")
 def search_recipes_by_ingredient(search_ingredient):
     filtered_recipes = []
@@ -67,6 +72,7 @@ def search_recipes_by_ingredient(search_ingredient):
         return {"error": "Sellise koostisosaga retsepte ei leitud"}, 404
     return filtered_recipes
 
+# tagastab retseptid, mille valmistamisaeg jääb alla etteantud aja
 @app.route("/recipe/max-time/<int:max_time>")
 def recipes_by_max_time(max_time):
     filtered_recipes = []
@@ -80,6 +86,7 @@ def recipes_by_max_time(max_time):
         return {"error": "Sobiva valmistamisajaga retsepte ei leitud"}, 404
     return filtered_recipes
 
+# koostab komadega eraldatud retseptide ID-de põhjal ostunimekirja
 @app.route("/shopping-list/<string:recipe_ids_text>")
 def create_shopping_list(recipe_ids_text):
     recipe_ids = []
@@ -105,6 +112,7 @@ def create_shopping_list(recipe_ids_text):
         
     return {"recipes": selected_recipe_names, "shopping_list": shoppinglist}
 
+# tagastab retseptid, milles on kuni etteantud arv koostisosi
 @app.route("/recipe/max-ingredients/<int:max_ingredients>")
 def recipes_by_max_ingredients(max_ingredients):
     filtered_recipes = []
@@ -118,6 +126,7 @@ def recipes_by_max_ingredients(max_ingredients):
         return {"error": "Sobiva arvu koostisosadega retsepte ei leitud"}, 404
     return filtered_recipes
 
+# lisab uue retsepti ja salvestab selle faili (väljaarvatud juhul, kui see juba on olemas)
 @app.route("/recipe", methods=["POST"])
 def post_recipe():
     data = json.loads(request.data)
@@ -130,6 +139,7 @@ def post_recipe():
     write_json_file(recipes)
     return data, 201
 
+# kustutab failist retsepti etteantud ID põhjal
 @app.route("/recipe/id/<int:recipe_id>", methods=["DELETE"])
 def delete_recipe(recipe_id):
     for recipe in recipes:
@@ -138,6 +148,7 @@ def delete_recipe(recipe_id):
                 write_json_file(recipes)
     return {"success": "Item was removed"}, 200
 
+# tagastab ühe retsepti tema ID järgi
 @app.route("/recipe/id/<int:recipe_id>")
 def get_recipe_by_id(recipe_id):
     for recipe in recipes:
@@ -145,6 +156,7 @@ def get_recipe_by_id(recipe_id):
             return recipe
     return {"error": "Retsepti ei leitud"}, 404
 
+# tagastab kõik valitud kategooria retseptid
 @app.route("/recipe/category/<string:category>")
 def recipes_by_category(category):
     filtered_recipes = []
@@ -158,6 +170,7 @@ def recipes_by_category(category):
     
     return filtered_recipes
 
+# otsib retsepte nende nimede või nimede osade järgi
 @app.route("/recipe/search/<string:search_name>")
 def recipes_by_name(search_name):
     filtered_recipes = []
@@ -173,6 +186,7 @@ def recipes_by_name(search_name):
         return {"error": "Sellise nimega retsepte ei leitud"}, 404
     return filtered_recipes
 
+# tagastab retseptid, mille valmistamiseks kasutataks otsitavat tööriista
 @app.route("/recipe/tools/<string:search_tool>")
 def search_recipes_by_tool(search_tool):
     filtered_recipes = []
