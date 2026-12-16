@@ -20,10 +20,7 @@ recipe_file_path = 'recipes.json'
 recipes = read_json_file(recipe_file_path)
 categories = list(set(recipe.get('category', '') for recipe in recipes))
 tools = list(set(tool for recipe in recipes for tool in recipe.get('necessary_tools', [])))
-
-
 app = Flask(__name__)
-
 
 @app.route("/tools")
 def get_all_tools():
@@ -38,20 +35,8 @@ def get_all_recipes():
     return recipes
 
 @app.route("/recipe/random")
-def get_random_recipe():
-    if not recipes:
-        return {"error": "Retsepte ei ole"}, 404
+def random_recipe():
     return random.choice(recipes)
-
-@app.route("/recipe/sorted-by-time")
-def get_recipes_sorted_by_time():
-    sorted_recipes = recipes.copy()
-
-    for i in range(len(sorted_recipes)):
-        for j in range(len(sorted_recipes) - 1):
-            if sorted_recipes[j]["preparation_time"] > sorted_recipes[j + 1]["preparation_time"]:
-                sorted_recipes[j], sorted_recipes[j + 1] = sorted_recipes[j + 1], sorted_recipes[j]
-    return sorted_recipes
 
 @app.route("/recipe/ingredient/<string:search_ingredient>")
 def search_recipes_by_ingredient(search_ingredient):
@@ -59,33 +44,32 @@ def search_recipes_by_ingredient(search_ingredient):
     search_ingredient_lower = search_ingredient.lower().strip()
 
     for recipe in recipes:
-        recipe_ingredients = recipe.get('ingredients', [])
         ingredient_found = False
         for ingredient in recipe_ingredients:
-            if search_ingredient_lower in ingredient.lower():
-                ingredient_found = True
-                break
+            for ingredient in recipe['ingredients']:
+                if search_ingredient_lower in ingredient.lower():
+                    ingredient_found = True
+                    break
 
         if ingredient_found:
             filtered_recipes.append(recipe)
 
-    if not filtered_recipes:
+    if len(filtered_recipes) == 0:
         return {"error": "Sellise koostisosaga retsepte ei leitud"}, 404
     return filtered_recipes
 
 @app.route("/recipe/max-time/<int:max_time>")
-def get_recipes_by_max_time(max_time):
+def recipes_by_max_time(max_time):
     filtered_recipes = []
     if max_time <= 0:
         return {"error": "Valmistamisaeg peab olema suurem kui 0"}, 400
 
     for recipe in recipes:
-        preparation_time = recipe.get('preparation_time')
-        if preparation_time is not None:
-            if preparation_time <= max_time:
-                filtered_recipes.append(recipe)
+        preparation_time = recipe['preparation_time']
+        if preparation_time <= max_time:
+            filtered_recipes.append(recipe)
 
-    if not filtered_recipes:
+    if len(filtered_recipes) == 0:
         return {"error": "Sobiva valmistamisajaga retsepte ei leitud"}, 404
     return filtered_recipes
 
@@ -104,16 +88,31 @@ def create_shopping_list(recipe_ids_text):
     for recipe_id in recipe_ids:
         recipe_found = False
         for recipe in recipes:
-            if recipe.get("id") == recipe_id:
+            if recipe["id"] == recipe_id:
                 recipe_found = True
                 selected_recipe_names.append(recipe["name"])
-                shoppinglist.extend(recipe.get("ingredients", []))
+                shoppinglist.extend(recipe["ingredients"])
                 break
 
-        if not recipe_found:
+        if recipe_found == False:
             return {"error": f"Retsepti ID-ga {recipe_id} ei leitud"}, 404
         
     return {"recipes": selected_recipe_names, "shopping_list": shoppinglist}
+
+@app.route("/recipe/max-ingredients/<int:max_ingredients>")
+def recipes_by_max_ingredients(max_ingredients):
+    filtered_recipes = []
+    if max_ingredients <= 0:
+        return {"error": "Maksimaalne arv koostisosi peab olema suurem kui 0"}, 400
+
+    for recipe in recipes:
+        ingredients = recipe["ingredients"]
+        if len(ingredients) <= max_ingredients:
+            filtered_recipes.append(recipe)
+
+    if len(filtered_recipes) == 0:
+        return {"error": "Sobiva arvu koostisosadega retsepte ei leitud"}, 404
+    return filtered_recipes
 
 @app.route("/recipe", methods=["POST"])
 def post_recipe():
@@ -126,7 +125,6 @@ def post_recipe():
     recipes.append(data)
     write_json_file(recipes)
     return data, 201
-
 
 @app.route("/recipe/id/<int:recipe_id>", methods=["DELETE"])
 def delete_recipe(recipe_id):
@@ -144,30 +142,30 @@ def get_recipe_by_id(recipe_id):
     return {"error": "Retsepti ei leitud"}, 404
 
 @app.route("/recipe/category/<string:category>")
-def get_recipes_by_category(category):
+def recipes_by_category(category):
     filtered_recipes = []
 
     for recipe in recipes:
-        if recipe.get('category', '').lower() == category.lower():
+        if recipe["category"].lower() == category.lower():
             filtered_recipes.append(recipe)
 
-    if not filtered_recipes:
+    if len(filtered_recipes) == 0:
         return {"error": "Sellise kategooriaga retsepte ei leitud"}, 404
     
     return filtered_recipes
 
 @app.route("/recipe/search/<string:search_name>")
-def search_recipes_by_name(search_name):
+def recipes_by_name(search_name):
     filtered_recipes = []
     search_name_lower = search_name.lower()
 
     for recipe in recipes:
-        recipe_name = recipe.get('name', '')
+        recipe_name = recipe["name"]
 
         if search_name_lower in recipe_name.lower():
             filtered_recipes.append(recipe)
 
-    if not filtered_recipes:
+    if len(filtered_recipes) == 0:
         return {"error": "Sellise nimega retsepte ei leitud"}, 404
     return filtered_recipes
 
