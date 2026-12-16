@@ -1,6 +1,11 @@
+# PÄIS
+
+
 from flask import Flask, request
 import json
 import random
+
+recipe_file_path = 'recipes.json'
 
 def read_json_file(recipe_file_path):
     with open(recipe_file_path, 'r', encoding='utf-8') as file:
@@ -16,7 +21,6 @@ def write_json_file(data):
         return False
     return True
 
-recipe_file_path = 'recipes.json'
 recipes = read_json_file(recipe_file_path)
 categories = list(set(recipe.get('category', '') for recipe in recipes))
 tools = list(set(tool for recipe in recipes for tool in recipe.get('necessary_tools', [])))
@@ -44,15 +48,10 @@ def search_recipes_by_ingredient(search_ingredient):
     search_ingredient_lower = search_ingredient.lower().strip()
 
     for recipe in recipes:
-        ingredient_found = False
-        for ingredient in recipe_ingredients:
-            for ingredient in recipe['ingredients']:
-                if search_ingredient_lower in ingredient.lower():
-                    ingredient_found = True
-                    break
-
-        if ingredient_found:
-            filtered_recipes.append(recipe)
+        for ingredient in recipe["ingredients"]:
+            if search_ingredient_lower in ingredient.lower():
+                filtered_recipes.append(recipe)
+                break
 
     if len(filtered_recipes) == 0:
         return {"error": "Sellise koostisosaga retsepte ei leitud"}, 404
@@ -91,7 +90,8 @@ def create_shopping_list(recipe_ids_text):
             if recipe["id"] == recipe_id:
                 recipe_found = True
                 selected_recipe_names.append(recipe["name"])
-                shoppinglist.extend(recipe["ingredients"])
+                for ingredient in recipe["ingredients"]:
+                    shoppinglist.append(ingredient)
                 break
 
         if recipe_found == False:
