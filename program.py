@@ -1,5 +1,14 @@
-# PÄIS
-
+# Projekti teema: Pythoni API, mis väljastab retsepte neid sisaldavast .json failist.
+# Autorid: Aimar Karrik, Henri Ausin
+# Eeskujuna kasutatud allikad: 
+# https://flask.palletsprojects.com/en/latest/quickstart/
+# https://docs.python.org/3/library/random.html
+# https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+#
+# Käivitamisjuhend:
+# 1. Vaja on Pythonit ja Flaski (pip install flask)
+# 2. Ava terminal programmi kaustas, sisesta   flask --app program run
+# 3. Ava Postmanis või veebibrauseris http://127.0.0.1:5000/recipe
 
 from flask import Flask, request
 import json
@@ -49,6 +58,7 @@ def search_recipes_by_ingredient(search_ingredient):
 
     for recipe in recipes:
         for ingredient in recipe["ingredients"]:
+            # kontrollib, kas otsitav sõna on koostisosa nimetuses
             if search_ingredient_lower in ingredient.lower():
                 filtered_recipes.append(recipe)
                 break
@@ -60,11 +70,9 @@ def search_recipes_by_ingredient(search_ingredient):
 @app.route("/recipe/max-time/<int:max_time>")
 def recipes_by_max_time(max_time):
     filtered_recipes = []
-    if max_time <= 0:
-        return {"error": "Valmistamisaeg peab olema suurem kui 0"}, 400
 
     for recipe in recipes:
-        preparation_time = recipe['preparation_time']
+        preparation_time = recipe["preparation_time"]
         if preparation_time <= max_time:
             filtered_recipes.append(recipe)
 
@@ -75,11 +83,9 @@ def recipes_by_max_time(max_time):
 @app.route("/shopping-list/<string:recipe_ids_text>")
 def create_shopping_list(recipe_ids_text):
     recipe_ids = []
+    # jagab sisestatud retseptide ID-d komade järgi osadeks
     for recipe_id_text in recipe_ids_text.split(","):
-        try:
-            recipe_ids.append(int(recipe_id_text.strip()))
-        except ValueError:
-            return {"error": "Retseptide ID-d peavad olema täisarvud"}, 400
+        recipe_ids.append(int(recipe_id_text))
         
     shoppinglist = []
     selected_recipe_names = []
@@ -102,8 +108,6 @@ def create_shopping_list(recipe_ids_text):
 @app.route("/recipe/max-ingredients/<int:max_ingredients>")
 def recipes_by_max_ingredients(max_ingredients):
     filtered_recipes = []
-    if max_ingredients <= 0:
-        return {"error": "Maksimaalne arv koostisosi peab olema suurem kui 0"}, 400
 
     for recipe in recipes:
         ingredients = recipe["ingredients"]
